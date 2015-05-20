@@ -3,7 +3,12 @@
 Данный механизм организует работу компонентов с EventBus.
 
 ## Использование
-Декларативное описание возможно для компонентов SBIS3.**CRM**.TableView, SBIS3.**CRM**.TreeView, SBIS3.**CRM**.CompoundControl. При этом описание должно происходить внутри компонента наследованного от SBIS3.**CRM**.CompoundControl (а не SBIS3.CORE.CompoundControl). Опция **eventBus** должна находиться внутри корневого тега **component**
+Декларативное описание возможно для компонентов
+* SBIS3.**CRM**.TableView
+* SBIS3.**CRM**.TreeView
+* SBIS3.**CRM**.CompoundControl
+
+При этом описание должно происходить внутри компонента наследованного от SBIS3.**CRM**.CompoundControl (а не SBIS3.CORE.CompoundControl). Опция **eventBus** должна находиться внутри корневого тега **component**
 
 Если описывается основной компонент (наследованный от SBIS3.CRM.CompoundControl), то в функции **init** необходимо вызвать метод `SBIS3.CRM.CompoundControl:bindComponent(component, params, recordSet)`, например
 ```
