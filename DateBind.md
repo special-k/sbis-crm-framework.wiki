@@ -14,5 +14,46 @@
 </options>
 ```
 В данном случае происходит
-1. Двусторонняя подписка на события **updated** и **deleted** канала crm:data:someChannelName.
-2. При получении событий, в случае, если обновленная/удаленная запись 
+
+1. Подписка на события **updated** и **deleted** канала _crm:data:someChannelName_.
+1. При получении событий, если обновленная/удаленная запись не относится к recordSet компонента, будет вызываться метод **reload** у компонента.
+1. Подписка на события **onRecordUpdated** и **onRecordDeleted** recordSet компонента.
+1. Вызов событий **updated** и **deleted** в канале _crm:data:someChannelName_ при соответствующих событиях в recordSet.
+
+Возможна одновременная подписка на несколько каналов
+```
+<options name="eventBus">
+   <options name="dataBinds" type="array">
+      <option>crm:data:someChannelName1</option>
+      <option>crm:data:someChannelName2</option>
+      <option>crm:data:someChannelName3</option>
+   </options>
+</options>
+```
+
+### Полная запись
+```
+<options name="dataBinds" type="array">
+   <options>
+      <option name="channel">crm:data:contacts</option>
+      <options name="sub">
+         <option name="updated">
+            <option name="after" type="function">js!SomeModule:someFunctionUpdate</option>
+         </option>
+         <option name="deleted">
+            <option name="after" type="function">js!SomeModule:someFunctionDelete</option>
+         </option>
+      </options>
+      <options name="pub">
+         <option name="updated">
+            <option name="before" type="function">js!SomeModule:someFunctionBeforePubUpdate</option>
+            <option name="after" type="function">js!SomeModule:someFunctionPubUpdate</option>
+         </option>
+         <option name="deleted">
+            <option name="before" type="function">js!SomeModule:someFunctionBeforePubDelete</option>
+            <option name="after" type="function">js!SomeModule:someFunctionPubDelete</option>
+         </option>
+      </options>
+   </options>
+</options>
+```
