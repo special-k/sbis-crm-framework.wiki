@@ -33,26 +33,30 @@
 
 ### Полная запись
 ```
-<options name="dataBinds" type="array">
-   <options>
-      <option name="channel">crm:data:contacts</option>
-      <options name="sub">
-         <option name="updated">
-            <option name="after" type="function">js!SomeModule:someFunctionUpdate</option>
-         </option>
-         <option name="deleted">
-            <option name="after" type="function">js!SomeModule:someFunctionDelete</option>
-         </option>
-      </options>
-      <options name="pub">
-         <option name="updated">
-            <option name="before" type="function">js!SomeModule:someFunctionBeforePubUpdate</option>
-            <option name="after" type="function">js!SomeModule:someFunctionPubUpdate</option>
-         </option>
-         <option name="deleted">
-            <option name="before" type="function">js!SomeModule:someFunctionBeforePubDelete</option>
-            <option name="after" type="function">js!SomeModule:someFunctionPubDelete</option>
-         </option>
+<options name="eventBus">
+   <option name="concurrency">true</option>
+   <option name="concurrencyTimeout">5</option>
+   <options name="dataBinds" type="array">
+      <options>
+         <option name="channel">crm:data:contacts</option>
+         <options name="sub">
+            <option name="updated">
+               <option name="after" type="function">js!SomeModule:someFunctionUpdate</option>
+            </option>
+            <option name="deleted">
+               <option name="after" type="function">js!SomeModule:someFunctionDelete</option>
+            </option>
+         </options>
+         <options name="pub">
+            <option name="updated">
+               <option name="before" type="function">js!SomeModule:someFunctionBeforePubUpdate</option>
+               <option name="after" type="function">js!SomeModule:someFunctionPubUpdate</option>
+            </option>
+            <option name="deleted">
+               <option name="before" type="function">js!SomeModule:someFunctionBeforePubDelete</option>
+               <option name="after" type="function">js!SomeModule:someFunctionPubDelete</option>
+            </option>
+         </options>
       </options>
    </options>
 </options>
@@ -63,6 +67,12 @@
 Название канала через который происходит передача событий.
 ##### sub
 Раздел декларативного описания подписки на события канала, содержит внутри себя массив декларативных описаний действия по каждому событию (в настоящий момент доступны только события **updated** и **deleted**).
+##### pub
+Раздел декларативного описания публикации событий в канал, содержит внутри себя массив декларативных описаний действия по каждому событию (в настоящий момент доступны только события **updated** и **deleted**, которые будут отправляться при событиях **onRecordUpdated** и **onRecordDeleted** recordSet компонента).
+##### concurrency
+Вызов только первого обработчика при подписке на несколько каналов и одновременных событиях из нескольких каналов.
+##### concurrencyTimeout
+Время в рамках которого срабатывания событий считается одновременным (в миллисекундах).
 ##### Описание событий
 ###### Вариант 1
 ```
@@ -92,3 +102,6 @@
 </option>
 ```
 При получении из канала события **updated** никакие методы не будут вызываться.
+#### События и действия
+Внутри описания раздела подписки **sub** доступны события **updated** и **deleted** и действие **after**.
+Внутри описания раздела публикации событий **pub** доступны события **updated** и **deleted**; действия **before** и **after**. Вызов **setResult**(false) в обработчике на действие **before** предотвратит распространения события (и вызов обработчика на действие **after**).
