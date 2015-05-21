@@ -24,7 +24,6 @@ init: function() {
    }
 },
 ```
- 
 
 ### Короткая запись
 ```
@@ -61,22 +60,22 @@ init: function() {
       <options>
          <option name="channel">crm:data:contacts</option>
          <options name="sub">
-            <option name="updated">
+            <options name="updated">
                <option name="after" type="function">js!SomeModule:someFunctionUpdate</option>
-            </option>
-            <option name="deleted">
+            </options>
+            <options name="deleted">
                <option name="after" type="function">js!SomeModule:someFunctionDelete</option>
-            </option>
+            </options>
          </options>
          <options name="pub">
-            <option name="updated">
+            <options name="updated">
                <option name="before" type="function">js!SomeModule:someFunctionBeforePubUpdate</option>
                <option name="after" type="function">js!SomeModule:someFunctionPubUpdate</option>
-            </option>
-            <option name="deleted">
+            </options>
+            <options name="deleted">
                <option name="before" type="function">js!SomeModule:someFunctionBeforePubDelete</option>
                <option name="after" type="function">js!SomeModule:someFunctionPubDelete</option>
-            </option>
+            </options>
          </options>
       </options>
    </options>
@@ -101,29 +100,29 @@ init: function() {
 ##### Описание событий
 ###### Вариант 1
 ```
-<option name="updated">
+<options name="updated">
    <option name="after" type="function">js!SomeModule:someFunctionUpdate</option>
-</option>
+</options>
 ```
 При получении из канала события **updated**, будет вызвана функция _someFunctionUpdate_ из модуля _SomeModule_. В **this** функции будет проброшен компонент внутри которого находится описание **eventBus**.
 ###### Вариант 2
 ```
-<option name="updated">
+<options name="updated">
    <option name="after">someFunctionUpdate</option>
-</option>
+</options>
 ```
 При получении из канала события **updated**, будет вызвана функция _someFunctionUpdate_ из компонента внутри которого находится описание **eventBus**.
 ###### Вариант 3
 ```
-<option name="updated">
+<options name="updated">
    <option name="after">true</option>
-</option>
+</options>
 ```
 При получении из канала события **updated**, если обновленная/удаленная запись не находится в recordSet компонента, будет вызываться метод **reload** у компонента внутри которого находится описание **eventBus**.
 ###### Вариант 4
 ```
-<option name="updated">
+<options name="updated">
    <option name="after">false</option>
-</option>
+</options>
 ```
 При получении из канала события **updated** никакие методы не будут вызываться.
