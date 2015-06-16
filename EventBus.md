@@ -49,6 +49,9 @@
 * onClose
 * onFixation
 
+### Формат
+`true`
+
 ## crm:icon:events
 * reload
 
