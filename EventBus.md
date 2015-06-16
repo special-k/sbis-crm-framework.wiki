@@ -27,15 +27,6 @@
 `{record: <объект $ws.proto.Record>}`
 параметр `record` не обязательный.
 
-## crm:data:fix
-Канал изменений закреплений.
-* updated
-* deleted
-
-### Формат
-`{record: <объект $ws.proto.Record>}`
-параметр `record` не обязательный.
-
 ## CRMFastFilterChannel
 * onFilterChange
 
