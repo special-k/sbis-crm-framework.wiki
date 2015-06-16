@@ -1,35 +1,36 @@
-# crm:data:contacts
+# Перечень и описание используемых каналов EventBus
+## crm:data:contacts
 Канал изменения контактов (событий).
-## События
+### События
 * updated
 * deleted
 
-## Формат
+### Формат
 `{record: <объект $ws.proto.Record>}`
 
-# crm:data:clients
+## crm:data:clients
 Канал изменения контрагентов.
-## События
+### События
 * updated
 * deleted
 
-## Формат
+### Формат
 `{record: <объект $ws.proto.Record>}`
 
-# crm:data:leads
+## crm:data:leads
 Канал изменения лидов.
-## События
+### События
 * updated
 * deleted
 
-## Формат
+### Формат
 `{record: <объект $ws.proto.Record>}`
 
-# crm:data:fix
+## crm:data:fix
 Канал изменения закреплений.
-## События
+### События
 * updated
 * deleted
 
-## Формат
+### Формат
 `{record: <объект $ws.proto.Record>}`
