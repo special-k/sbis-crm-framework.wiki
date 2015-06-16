@@ -38,3 +38,45 @@
 ### Формат
 `{record: <объект $ws.proto.Record>}`
 параметр `record` не обязательный.
+
+## CRMFastFilterChannel
+* onFilterChange
+
+### Формат
+`$.extend({ _eventOwnerId: this.getId() }, filterObj)`
+
+## ContragentCardChannel
+* onClose
+* onFixation
+
+## crm:icon:events
+* reload
+
+### Формат
+`{eventId: eventId, callId: callId }`
+
+## CRMContacts
+* onAfterSave
+### Формат
+```
+{recObj: updatingRecord.toObject(),
+ areaId: openerParent.getId(),
+ areaName: openerParent.getName(),
+ areaTemplate: openerParent.getTemplateName()}
+```
+* onAfterDelete
+### Формат
+`true`
+
+## CRMDocuments
+* onAfterClose
+
+## ContragentCardChannel
+
+## CRMTheme
+* onAddTheme
+
+### Формат
+`true`
+
+## navigation
