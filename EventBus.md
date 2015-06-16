@@ -52,6 +52,12 @@
 ### Формат
 `true`
 
+## CRMContragentChannel
+* onFixation
+
+### Формат
+`true`
+
 ## crm:icon:events
 * reload
 
