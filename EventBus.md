@@ -73,6 +73,8 @@ onAfterSave
  areaName: openerParent.getName(),
  areaTemplate: openerParent.getTemplateName()}
 ```
+onAfterDelete
+`true/false`
 
 
 ### Формат
