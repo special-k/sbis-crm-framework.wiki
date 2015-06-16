@@ -11,7 +11,6 @@
 
 ## crm:data:clients
 Канал изменений контрагентов.
-### События
 * updated
 * deleted
 
@@ -21,7 +20,6 @@
 
 ## crm:data:leads
 Канал изменений лидов.
-### События
 * updated
 * deleted
 
@@ -31,7 +29,6 @@
 
 ## crm:data:fix
 Канал изменений закреплений.
-### События
 * updated
 * deleted
 
