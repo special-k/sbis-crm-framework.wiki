@@ -35,5 +35,5 @@ if ( oSession.HostnameIs('<адрес локального стенда>') && oS
 `$ws._const.jsModules['<Название.Компонента>'] = $ws._const.ResourcePath + '<название модуля интерфейса латиницей>/<путь до компонента латиницей>/<Название.Компонента>.module.js';`
 
 После введения HSTS браузеры стали фиксироваться на https протоколе если единажды им удавалось таковвым воспользоваться. Протокол https делает невозможной работу через fiddler.
-Чтобы очистить "память" HSTS в Chrome https://kamaradski.com/2856/chrome-clear-hsts-state-http-strict-transport-security
-Чтобы очистить "память" HSTS в Firefox https://support.mozilla.org/ru/questions/919498
+* Чтобы очистить "память" HSTS в Chrome https://kamaradski.com/2856/chrome-clear-hsts-state-http-strict-transport-security
+* Чтобы очистить "память" HSTS в Firefox https://support.mozilla.org/ru/questions/919498
