@@ -63,15 +63,17 @@
 
 ## CRMContacts
 * onAfterSave
+* onAfterDelete
 
 ### Формат
+onAfterSave
 ```
 {recObj: updatingRecord.toObject(),
  areaId: openerParent.getId(),
  areaName: openerParent.getName(),
  areaTemplate: openerParent.getTemplateName()}
 ```
-* onAfterDelete
+
 
 ### Формат
 `true`
