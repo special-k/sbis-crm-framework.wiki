@@ -22,10 +22,12 @@ if ( oSession.HostnameIs('<адрес основного сервера>') && oS
 if ( oSession.HostnameIs('<адрес локального стенда>') && oSession.uriContains('<название модуля интерфейса латиницей>') ) {
     var oRegEx1 = /\.v.+\.module/,
         oRegEx2 = /\.v.+\./,
+        oRegEx3 = /\/debug\//,
         oUri = oSession.url;
     
     oUri = oUri.replace(oRegEx1, '.module');
     oUri = oUri.replace(oRegEx2, '.');
+    oUri = oUri.replace(oRegEx3, '/');
     FiddlerObject.log(oUri);
     oSession.url = oUri;
 }
