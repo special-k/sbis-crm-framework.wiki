@@ -57,6 +57,7 @@
 
 ## CRMContacts
 * onAfterSave
+
 ### Формат
 ```
 {recObj: updatingRecord.toObject(),
@@ -65,6 +66,7 @@
  areaTemplate: openerParent.getTemplateName()}
 ```
 * onAfterDelete
+
 ### Формат
 `true`
 
