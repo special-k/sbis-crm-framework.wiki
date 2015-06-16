@@ -76,12 +76,11 @@ onAfterSave
 onAfterDelete
 `true/false`
 
+## CRMDocuments
+* onAfterClose
 
 ### Формат
 `true`
-
-## CRMDocuments
-* onAfterClose
 
 ## CRMTheme
 * onAddTheme
