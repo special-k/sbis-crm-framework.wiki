@@ -73,8 +73,6 @@
 ## CRMDocuments
 * onAfterClose
 
-## ContragentCardChannel
-
 ## CRMTheme
 * onAddTheme
 
