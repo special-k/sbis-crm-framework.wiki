@@ -46,6 +46,12 @@
 ### Формат
 `true`
 
+## crm:data:phone
+* updated
+
+### Формат
+`{eventId: eventId, callId: callId }`
+
 ## crm:icon:events
 * reload
 
@@ -66,12 +72,6 @@ onAfterSave
 ```
 onAfterDelete
 `true/false`
-
-## CRMDocuments
-* onAfterClose
-
-### Формат
-`true`
 
 ## CRMTheme
 * onAddTheme
