@@ -58,7 +58,7 @@
 ### Формат
 `{eventId: eventId, callId: callId }`
 
-## CRMContacts
+## CRMContacts (будет удален)
 * onAfterSave
 * onAfterDelete
 
@@ -73,7 +73,7 @@ onAfterSave
 onAfterDelete
 `true/false`
 
-## CRMTheme
+## CRMTheme (будет удален)
 * onAddTheme
 
 ### Формат
