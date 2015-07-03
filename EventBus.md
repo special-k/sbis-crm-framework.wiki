@@ -73,7 +73,7 @@ onAfterSave
 onAfterDelete
 `true/false`
 
-## CRMTheme (будет удален)
+## CRMTheme
 * onAddTheme
 
 ### Формат
