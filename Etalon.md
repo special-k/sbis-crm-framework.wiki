@@ -31,6 +31,11 @@ define('js!SBIS3.CRM.Contact',
       },
 
       beforeLoad: function(eventObject) {
+         this._someActionOnLoad();
+         // ...
+      },
+
+      _someActionOnLoad: function() {
          // ...
       }
 
