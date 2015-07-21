@@ -33,6 +33,26 @@ if ( oSession.HostnameIs('<адрес локального стенда>') && oS
     oSession.url = oUri;
 }
 ```
+###
+Живой пример
+```
+        if ( oSession.HostnameIs("test-inside.tensor.ru") && oSession.uriContains('Aktivnye_prodaji') ) {
+            oSession.host = 'r02-yakovlev:1001';
+        }
+        
+        if ( oSession.HostnameIs("r02-yakovlev:1001") && oSession.uriContains('Aktivnye_prodaji') ) {
+            var oRegEx1 = /\.v.+\.module/,
+                oRegEx2 = /\.v.+\./,
+                oRegEx3 = /\/debug\//,
+                oUri = oSession.url;
+            
+            oUri = oUri.replace(oRegEx1, '.module');
+            oUri = oUri.replace(oRegEx2, '.');
+            oUri = oUri.replace(oRegEx3, '/');
+            FiddlerObject.log(oUri);
+            oSession.url = oUri;
+        }
+```
 
 ## JS
 Чтобы зарегистрировать новый файл на клиенте необходимо перед попыткой его загрузки (например в начале файла модуля использующего новый компонент) выполнить
