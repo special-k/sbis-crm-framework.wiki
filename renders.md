@@ -4,7 +4,7 @@
 Для решения подобных ситуаций создан специальный механизм, который применяется в 2 этапа.
 ### Первый этап
 Сначала формируется реестр рендеров:
-```
+```javascript
 define('js!SBIS3.CRM.CoolRenderList', ['js!SBIS3.CRM.RenderTools'], function(RenderTools) {
    return {
       renderGenerator: RenderTools.renderGenerator, // <-- инициализация генератора
@@ -27,7 +27,7 @@ define('js!SBIS3.CRM.CoolRenderList', ['js!SBIS3.CRM.RenderTools'], function(Ren
 ```
 ### Второй этап
 Затем создается рендер для конкретного случая:
-```
+```javascript
 define('js!SBIS3.CRM.CoolRenderListUsageExample', ['js!SBIS3.CRM.CoolRenderList'], function(renders) {
    return {
       render: renders.renderGenerator({
@@ -57,7 +57,7 @@ define('js!SBIS3.CRM.CoolRenderListUsageExample', ['js!SBIS3.CRM.CoolRenderList'
 });
 ```
 ### Применение
-```
+```xhtml
 <options name="columns" type="array">
    <options>
       ...
@@ -68,7 +68,7 @@ define('js!SBIS3.CRM.CoolRenderListUsageExample', ['js!SBIS3.CRM.CoolRenderList'
 
 ## fieldsAlias
 Ассоциативный массив псевдонимов полей.
-```
+```javascript
 {
    alias1: 'field1',
    alias2: 'field2'
@@ -76,7 +76,7 @@ define('js!SBIS3.CRM.CoolRenderListUsageExample', ['js!SBIS3.CRM.CoolRenderList'
 ```
 ## fieldsValues
 Ассоциативный массив значений полей.
-```
+```javascript
 {
    alias1: 'value1',
    alias2: function(record) {
