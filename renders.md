@@ -53,7 +53,7 @@ define('js!SBIS3.CRM.CoolRenderListUsageExample', ['js!SBIS3.CRM.CoolRenderList'
    };
 });
 ```
-
+Применение
 ```
 <options name="columns" type="array">
    <options>
