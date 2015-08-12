@@ -8,6 +8,7 @@
 * [Эталонный компонент](Etalon)
 * [Исправление фильтров](Filters)
 * [Рендеры](Renders)
+
 ## Python
 * [Docstrings: документирование кода](Docstrings)
 
