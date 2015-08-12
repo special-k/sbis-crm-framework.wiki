@@ -55,10 +55,10 @@ define('js!SBIS3.CRM.CoolRenderListUsageExample', ['js!SBIS3.CRM.CoolRenderList'
 ```
 
 ```
-               <options name="columns" type="array">
-                  <options>
-                     ...
-                     <option name="render" type="function">js!SBIS3.CRM.LeadList/resources/renderer:phaseDate</option>
-                  </options>
-                  ...
+<options name="columns" type="array">
+   <options>
+      ...
+      <option name="render" type="function">js!SBIS3.CRM.CoolRenderListUsageExample:render</option>
+   </options>
+   ...
 ```
