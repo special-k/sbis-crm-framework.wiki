@@ -67,7 +67,7 @@ define('js!SBIS3.CRM.CoolRenderListUsageExample', ['js!SBIS3.CRM.CoolRenderList'
 ```
 
 ## fieldsAlias
-Ассоциативный массив псевдонимов для полей.
+Ассоциативный массив псевдонимов полей.
 ```
 {
    alias1: 'field1',
