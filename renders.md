@@ -7,7 +7,7 @@
 ```
 define('js!SBIS3.CRM.CoolRenderList', ['js!SBIS3.CRM.RenderTools'], function(RenderTools) {
    return {
-      renderGenerator: RenderTools.renderGenerator, // <-- применяем наш инструмент
+      renderGenerator: RenderTools.renderGenerator, // <-- инициализация генератора
       renders: {
 
          render1: function(getter, fieldName, rec) {
