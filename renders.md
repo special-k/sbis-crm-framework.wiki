@@ -25,23 +25,40 @@ define('js!SBIS3.CRM.CoolRenderList', ['js!SBIS3.CRM.RenderTools'], function(Ren
 ```
 Затем создадается рендер для конкретного случая:
 ```
-define('js!SBIS3.CRM.CoolRenderList', ['js!SBIS3.CRM.RenderTools'], function(RenderTools) {
+define('js!SBIS3.CRM.CoolRenderListUsageExample', ['js!SBIS3.CRM.CoolRenderList'], function(renders) {
    return {
-      renderGenerator: RenderTools.renderGenerator, // <-- применяем наш инструмент
-      renders: {
+      render: renders.renderGenerator({
 
-         render1: function(getter, fieldName, rec) {
-            return '[' + getter.get('Ид') + ']';
+         render1: {
+            condition: function(record) {return record.get('Тип') === 1;}, //Условие для выбора этого рендера
+            fieldsAlias: {
+               'Ид': 'Имя' //В исходной записи нет поля 'Ид' вместо него будет использовано поле 'Имя'
+            }
          },
 
-         render2: function(getter, fieldName, rec) {
-            return '{' + getter.get('Ид') + '}';
+         render2: {
+            condition: function(record) {return record.get('Тип') === 2;}, //Условие для выбора этого рендера
+            fieldsValues: {
+               'Ид': 'Пусто' //В исходной записи нет поля 'Ид' вместо него будет браться строка 'Пусто'
+            }
          },
 
-         render3: function(getter, fieldName, rec) {
-            return '*' + getter.get('Ид') + '*';
+         render3: {
+            condition: function(record) {return record.get('Тип') === 3;}, //Условие для выбора этого рендера
+            fieldsValues: {
+               'Ид': function(record) {return record.get('МассивЗначений')[8];} //В исходной записи нет поля 'Ид' вместо него будет браться определенный элемент из поля 'МассивЗначений'
+            }
          }
-      }
-   }
+      })
+   };
 });
+```
+
+```
+               <options name="columns" type="array">
+                  <options>
+                     ...
+                     <option name="render" type="function">js!SBIS3.CRM.LeadList/resources/renderer:phaseDate</option>
+                  </options>
+                  ...
 ```
