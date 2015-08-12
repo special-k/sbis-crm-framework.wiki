@@ -7,7 +7,7 @@
 * [EventBus: протокол используемых каналов CRM](EventBus)
 * [Эталонный компонент](Etalon)
 * [Исправление фильтров](Filters)
-
+* [Рендеры](Renders)
 ## Python
 * [Docstrings: документирование кода](Docstrings)
 
