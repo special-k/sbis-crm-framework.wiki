@@ -6,24 +6,15 @@
 * _повышение_ скорости разработки, качества кода и, как следствие, **качества конечного продукта**;
 * наглядность взаимосвязи компонентов;
 * переход от программирования к настройке;
+* автоматическая поддержка серверных событий.
 
 ## Использование
-Декларативное описание возможно для компонентов
-* SBIS3.**CRM**.TableView
-* SBIS3.**CRM**.TreeView
-* SBIS3.**CRM**.CompoundControl
+Декларативное описание возможно для компонентов:
+1. c методом **getRecordSet**, возвращающий **$ws.proto.RecordSet**;
+2. c методами **getDataSource** и **getItems**;
+3. через **SBIS3.CRM.Data.SbisService**.
 
-При этом описание должно происходить внутри компонента наследованного от SBIS3.**CRM**.CompoundControl (а не SBIS3.CORE.CompoundControl). Опция **eventBus** должна находиться внутри корневого тега **component**
-
-Если описывается основной компонент (наследованный от SBIS3.CRM.CompoundControl), то в функции **init** необходимо вызвать метод `SBIS3.CRM.CompoundControl:bindComponent(component, params, recordSet)`, например
-```
-init: function() {
-   moduleClass.superclass.init.call(this);
-   if (this._options.eventBus && this._options.eventBus.dataBinds) {
-      CompoundControl.bindComponent(this, this._options.eventBus.dataBinds);
-   }
-},
-```
+При этом описание должно происходить внутри компонента, включающего миксин SBIS3.CRM.DataBindMixin (либо наследованного от SBIS3.**CRM**.CompoundControl). Опция **eventBus** должна находиться внутри корневого тега **component**
 
 ### Короткая запись
 ```
@@ -126,3 +117,17 @@ init: function() {
 </options>
 ```
 При получении из канала события **updated** никакие методы не будут вызываться.
+
+## Полезные методы
+
+### bindComponent
+
+Можно описывать прикладные компоненты-контейнеры, вызвая метод `SBIS3.CRM.DataBindModule:bindComponent(component, dataBinds, concurrency, recordSet)` в init, например
+```
+init: function() {
+   moduleClass.superclass.init.call(this);
+   if (this._options.eventBus && this._options.eventBus.dataBinds) {
+      CompoundControl.bindComponent(this, this._options.eventBus.dataBinds, true, this._recordSet);
+   }
+},
+```
